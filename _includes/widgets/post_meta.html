@@ -1,0 +1,4 @@
+<div class="post-meta">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%b %-d, %Y" }}</time>
+    {% for tag in include.post.tags %}<span>{{ tag }}</span>{% endfor %}
+</div>

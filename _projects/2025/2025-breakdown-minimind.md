@@ -3,12 +3,12 @@ title:          "BreakDown-MiniMind"
 date:           2025-01-01 00:01:00 +0800
 project_id:     breakdown-minimind
 cover:          /assets/images/covers/breakdown-minimind.png
-role:           "Owner"
+role:           "Maintainer"
 period:         "2026"
-stars:          158
+stars:          157
 tech:           "Large Language Models, Jupyter Notebook, MiniMind"
 description: >-
-  An interactive notebook-based breakdown of the MiniMind codebase, designed to make the training pipeline and implementation details of small language models easier to study from scratch.
+  Broke down the MiniMind training pipeline into interactive Jupyter notebooks.
 links:
   GitHub: https://github.com/Nijikadesu/breakdown-minimind
 ---

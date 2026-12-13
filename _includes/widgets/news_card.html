@@ -1,13 +1,20 @@
-{% assign news_items = site.news | sort: "date" | reverse | slice: 0, include.limit -%}
-
-<div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> News</h6>
-    <div class="news-list px-3 py-2 small">
-        {% for item in news_items %}
-        <div class="news-entry">
-            <div class="news-entry-date">{{ item.date | date: "%b %-d" }}</div>
-            <div class="news-entry-title">{{ item.title }}</div>
-        </div>
+{% assign news_items = site.news | sort: "date" | reverse %}
+{% assign preview_count = include.limit | default: 5 %}
+<section class="my-3 bg-white shadow-sm rounded-xl" id="news">
+    <h6 class="mb-0 border-bottom">News</h6>
+    <ul class="news-list">
+        {% for item in news_items limit:preview_count %}
+        {% include widgets/news_entry.html item=item %}
         {% endfor %}
-    </div>
-</div>
+    </ul>
+    {% if news_items.size > preview_count %}
+    <details class="news-archive">
+        <summary>Earlier news</summary>
+        <ul class="news-list">
+            {% for item in news_items offset:preview_count %}
+            {% include widgets/news_entry.html item=item %}
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+</section>

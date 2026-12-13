@@ -1,32 +1,19 @@
 ---
 layout: default
-title : Blog
+title: Blog
 navbar_title: Blog
-body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
 ---
-
-{% assign blogs_by_year = site.posts | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
-
-<div class="row">
-    <div class="col-12 col-lg-9">
-        {% for year in blogs_by_year %}
-        {% assign num_blogs = year.items | size %}
-        <h2 class="archive-year-title" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in year.items %}
-                {% include widgets/blog_card.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<div class="writing">
+    <h1>Blog</h1>
+    {% for year in years %}
+    <section class="writing-year">
+        <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+        <div>
+            {% for post in year.items %}
+            {% include widgets/blog_card.html item=post %}
             {% endfor %}
         </div>
-        {% endfor %}
-    </div>
-
-    <div class="col-3 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            {% for year in blogs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endfor %}
-        </div>
-    </div>
-
+    </section>
+    {% endfor %}
 </div>

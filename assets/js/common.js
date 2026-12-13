@@ -2,8 +2,8 @@
 $(function () {
     lazyLoadOptions = {
         scrollDirection: 'vertical',
-        effect: 'fadeIn',
-        effectTime: 300,
+        effect: 'show',
+        effectTime: 0,
         placeholder: "",
         onError: function(element) {
             console.log('[lazyload] Error loading ' + element.data('src'));

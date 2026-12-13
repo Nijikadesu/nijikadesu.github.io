@@ -29,6 +29,43 @@ exclude:
   - node_modules
   - vendor/
   - .bundle/
+  # Local files, repository documentation and unused template assets
+  - "CLAUDE.md"
+  - "README.md"
+  - "LICENSE"
+  - "index_layout2.html"
+  - "*.log"
+  - "*.pem"
+  - "*.p12"
+  - "_posts/2026-09-11-world-model.md"
+  - "_posts/2026-09-29-startup-zero-to-one.md"
+  - "assets/images/photos/cmk.jpg"
+  - "assets/images/photos/github_avatar.jpg"
+  - "assets/images/photos/portrait.jpg"
+  - "assets/images/covers/local-concept-learning.png"
+  - "assets/images/covers/datawhale-logo.png"
+  - "assets/images/covers/datawhale-ml-toy-code.svg"
+  - "assets/images/covers/3agamefactory.svg"
+  # Keep local documents out of the generated site.
+  - "cv.html"
+  - "cv/"
+  - "resume/"
+  - "resume.html"
+  - "assets/files/"
+  - "private-docs/"
+  - "*简历*"
+  - "*.pdf"
+  - "*.doc"
+  - "*.docx"
+  - "*.pages"
+  - "*.odt"
+  - "*.ppt"
+  - "*.pptx"
+  - "*.xls"
+  - "*.xlsx"
+  - "*.key"
+  - "*.numbers"
+  - "*.tex"
 
 timezone: Asia/Shanghai
 

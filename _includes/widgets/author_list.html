@@ -1,20 +1,8 @@
 {%- assign authors = include.authors -%}
 {%- for _key in authors -%}
-    {%- assign last_char = _key | slice: -1, 1 -%}
-    {%- assign last_2chars = _key | slice: -2, 2 -%}
-    {%- assign key = _key -%}
-    {%- assign mark = "" -%}
-    {%- if last_2chars == "*†" or last_2chars == "†*" -%}
-        {%- assign key = _key | replace: "*", "" | replace: "†", "" -%}
-        {%- assign mark = "*<sup>†</sup>" -%}
-    {%- elsif last_char == "*" -%}
-        {%- assign key = _key | replace: "*", "" -%}
-        {%- assign mark = "*" -%}
-    {%- elsif last_char == "†" -%}
-        {%- assign key = _key | replace: "†", "" -%}
-        {%- assign mark = "<sup>†</sup>" -%}
-    {%- endif -%}
-
+    {%- assign key = _key | remove: "*" | remove: "†" | remove: "‡" -%}
+    {%- assign symbols = _key | remove_first: key -%}
+    {%- capture mark -%}{% if symbols != "" %}<sup>{{ symbols }}</sup>{% endif %}{%- endcapture -%}
     {%- assign info = site.data.authors[key] -%}
 
     {%- if info['name'] -%}

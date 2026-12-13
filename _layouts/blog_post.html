@@ -3,6 +3,7 @@
 <!-- Template: https://github.com/luost26/academic-homepage -->
 <head>
     <meta charset="utf-8">
+    {% include theme.html %}
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
 
@@ -12,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.1/css/academicons.min.css" integrity="sha512-b1ASx0WHgVFL5ZQhTgiPWX+68KjS38Jk87jg7pe+qC7q9YkEtFq0z7xCglv7qGIs/68d3mAp+StfC8WKC5SSAg==" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
     <!-- Math and Code -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" crossorigin="anonymous">
@@ -22,33 +23,34 @@
 <body class="bg-light d-flex flex-column min-vh-100" {{ page.body_attr }}>
     {% include navbar.html active_page="Blog" %}
 
+    <div class="reading-progress" aria-hidden="true"></div>
     <main class="flex-grow-1">
         <div class="container-lg site-container blog-layout-wrapper">
             <div class="blog-main">
-                <article class="blog-article bg-white rounded-xl shadow-sm mb-4">
-                    <header class="blog-article-header mb-4">
-                        <h1 class="blog-article-title mb-3">{{ page.title }}</h1>
-                        <div class="blog-article-meta text-muted mb-3">
-                            <i class="fas fa-calendar-alt"></i> {{ page.date | date: "%B %d, %Y" }}
-                            {% if page.tags %}
-                                <span class="ml-3">
-                                    <i class="fas fa-tags"></i>
-                                    {% for tag in page.tags %}
-                                        <span class="badge badge-light">{{ tag }}</span>
-                                    {% endfor %}
-                                </span>
-                            {% endif %}
-                        </div>
+                <article class="blog-article">
+                    <header class="blog-article-header">
+                        <a class="back-blog" href="{{ '/blog' | relative_url }}">← Blog</a>
+                        <h1 class="blog-article-title">{{ page.title }}</h1>
+                        {% include widgets/post_meta.html post=page %}
                     </header>
-
-                    <div class="blog-content">
-                        {{ content }}
-                    </div>
+                    <details class="mobile-contents" hidden>
+                        <summary>On this page</summary>
+                        <ul class="blog-toc-list"></ul>
+                    </details>
+                    <div class="blog-content">{{ content }}</div>
+                    <nav class="post-neighbors" aria-label="More posts">
+                        {% if page.previous %}
+                        <a href="{{ page.previous.url | relative_url }}"><small>← Older</small>{{ page.previous.title }}</a>
+                        {% endif %}
+                        {% if page.next %}
+                        <a class="newer" href="{{ page.next.url | relative_url }}"><small>Newer →</small>{{ page.next.title }}</a>
+                        {% endif %}
+                    </nav>
                 </article>
             </div>
             <div class="blog-toc-sidebar">
-                <nav id="blog-toc" class="blog-toc-nav">
-                    <div class="blog-toc-title">Table of Contents</div>
+                <nav id="blog-toc" class="blog-toc-nav" aria-label="On this page">
+                    <div class="blog-toc-title">On this page</div>
                     <ul class="blog-toc-list"></ul>
                 </nav>
             </div>

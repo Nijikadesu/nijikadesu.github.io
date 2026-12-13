@@ -1,4 +1,5 @@
 ---
+topics: [World Models]
 title:          "RealWeather: Realistic and Scene-Faithful Weather Translation with Driving World Models"
 date:           2026-08-03 00:01:00 +0800
 pub_id:         realweather
@@ -15,7 +16,7 @@ authors:
   - Yun Pang
   - Mingkun Chang
   - Jichang Li
-  - Guanbin Li†
+  - Guanbin Li‡
 links:
   Paper: https://arxiv.org/abs/2608.02953
   Project: https://hust-umi.github.io/RealWeather/

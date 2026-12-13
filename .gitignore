@@ -13,3 +13,40 @@ Gemfile.lock
 
 .claude
 CLAUDE.md
+
+# Local CV and source documents
+cv.html
+cv/
+resume/
+resume.html
+assets/files/
+private-docs/
+*简历*
+*.pdf
+*.doc
+*.docx
+*.pages
+*.odt
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.key
+*.numbers
+*.tex
+
+# Local drafts and unused personal photos
+/_posts/2026-09-11-world-model.md
+/_posts/2026-09-29-startup-zero-to-one.md
+/assets/images/photos/cmk.jpg
+/assets/images/photos/github_avatar.jpg
+/assets/images/photos/portrait.jpg
+
+# Local environment and editor files
+.env
+.env.*
+*.pem
+*.p12
+*.log
+.idea/
+.vscode/
